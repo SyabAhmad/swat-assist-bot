@@ -7,25 +7,25 @@ import universityLogo from '@/assets/university-logo.png';
 const UniversityHeader: React.FC = () => {
   return (
     <div className="bg-[#23382d] bg-gradient-to-r from-[#23382d] via-[#6b2323] to-[#23382d] text-white border-b-4 border-[#6b2323] shadow-lg">
-      <div className="container mx-auto px-4 py-6">
-        <div className="flex items-center justify-between flex-wrap gap-6">
+      <div className="container mx-auto px-4 py-3">
+        <div className="flex items-center justify-between flex-wrap gap-3">
           {/* Logo and Title */}
-          <div className="flex items-center gap-4">
-            <div className="w-20 h-20 bg-[#23382d] border-4 border-[#6b2323] rounded-full flex items-center justify-center shadow-md">
+          <div className="flex items-center gap-3">
+            <div className="w-14 h-14 bg-[#23382d] border-4 border-[#6b2323] rounded-full flex items-center justify-center shadow-md">
               <img 
                 src={universityLogo} 
                 alt="University of Swat Logo" 
-                className="w-16 h-16 object-contain rounded-full"
+                className="w-10 h-10 object-contain rounded-full"
               />
             </div>
             <div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-[#f5f5f5] drop-shadow-md">UNIVERSITY OF SWAT</h1>
-              <p className="text-[#e0d7c6] text-lg font-medium">Excellence in Education Since 2009</p>
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#f5f5f5] drop-shadow-md">UNIVERSITY OF SWAT</h1>
+              <p className="text-[#e0d7c6] text-sm font-medium">Excellence in Education Since 2009</p>
             </div>
           </div>
 
           {/* Header Icons with Dropdowns */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {/* Why Use Our Chatbot Dropdown */}
             <Popover>
               <PopoverTrigger asChild>

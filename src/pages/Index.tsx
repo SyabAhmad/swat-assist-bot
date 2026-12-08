@@ -36,21 +36,21 @@ const Index = () => {
     <div className="min-h-screen">
       <UniversityHeader />
       
-      <div className="container mx-auto px-4 py-12 flex flex-col items-center justify-center min-h-[90vh]">
+      <div className="container mx-auto px-4 py-6 flex flex-col items-center justify-center">
         <div className="w-full flex flex-col items-center justify-center">
-          <div className="mb-8 text-center">
-            <h2 className="text-4xl font-bold text-foreground text-white mb-3">How can I help you today?</h2>
-            <p className="text-muted-foreground text-white text-xl">Ask me anything about University of Swat – from admissions to campus life.</p>
+          <div className="mb-4 text-center">
+            <h2 className="text-2xl font-bold text-foreground text-white mb-2">How can I help you today?</h2>
+            <p className="text-muted-foreground text-white text-base">Ask me anything about University of Swat – from admissions to campus life.</p>
           </div>
-          <div className="w-full mx-20">
+          <div className="w-full max-w-5xl">
             <ChatInterface />
           </div>
         </div>
       </div>
 
       {/* Footer with contact information */}
-      <footer className="bg-[#23382d] bg-gradient-to-r from-[#23382d] via-[#6b2323] to-[#23382d] text-white py-8 mt-12 border-t-4 border-[#6b2323]">
-        <div className="container mx-auto px-4 text-center space-y-4">
+      <footer className="bg-[#23382d] bg-gradient-to-r from-[#23382d] via-[#6b2323] to-[#23382d] text-white py-4 mt-6 border-t-4 border-[#6b2323]">
+        <div className="container mx-auto px-4 text-center space-y-2">
           <div className="flex flex-col md:flex-row md:justify-center md:gap-12 items-center space-y-2 md:space-y-0">
             <div>
               <p className="font-medium text-white">Admissions Office</p>

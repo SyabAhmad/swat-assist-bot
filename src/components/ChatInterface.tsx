@@ -111,7 +111,7 @@ const ChatInterface: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col w-full max-w-none h-[750px] bg-[#23382d] bg-gradient-to-r from-[#23382d] via-[#6b2323] to-[#23382d] rounded-lg shadow-elegant border border-[#6b2323] overflow-hidden text-base">
+    <div className="flex flex-col w-full max-w-none h-[calc(100vh-300px)] min-h-[380px] max-h-[620px] bg-[#23382d] bg-gradient-to-r from-[#23382d] via-[#6b2323] to-[#23382d] rounded-lg shadow-elegant border border-[#6b2323] overflow-hidden text-base">
       {/* Chat Header */}
       <div className="flex items-center justify-between p-4" style={{ background: 'linear-gradient(90deg, #23382d 0%, #6b2323 50%, #23382d 100%)' }}>
         <div className="flex items-center gap-3">

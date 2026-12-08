@@ -24,6 +24,58 @@ CONTEXT_PATH = os.path.join(os.path.dirname(__file__), 'basic_context', 'basic_c
 with open(CONTEXT_PATH, 'r', encoding='utf-8') as f:
     CONTEXT_DATA = json.load(f)
 
+# Sections always sent with every request
+CORE_SECTIONS = [
+    'university', 'short_name', 'motto', 'type', 'established', 'location',
+    'last_updated', 'vision', 'mission', 'core_values', 'quick_facts', 'governance'
+]
+
+# Keyword -> context sections mapping (smart context selection)
+TOPIC_SECTIONS = [
+    (['vice chancellor', 'vice-chancellor', 'vc', 'husnul', 'hassan sher', 'qasim',
+      'registrar', 'leadership', 'chancellor'], ['leadership_history']),
+    (['admission', 'admissions', 'apply', 'application', 'eligibility', 'merit',
+      'documents', 'enroll', 'enrol', 'cms', 'deadline', 'last date'], ['admissions']),
+    (['fee', 'fees', 'tuition', 'challan', 'refund', 'payment', 'self finance',
+      'self-finance', 'semester fee'], ['fee_structure']),
+    (['scholarship', 'scholarships', 'financial aid', 'loan', 'ehsaas', 'peef',
+      'need based', 'stipend', 'fee waiver'], ['scholarships_and_financial_aid']),
+    (['department', 'departments', 'faculty', 'faculties', 'program', 'programs',
+      'course', 'courses', 'degree', 'bs', 'ms', 'mphil', 'm.phil', 'phd',
+      'discipline', 'hod', 'curriculum', 'subjects', 'chairman', 'chairperson',
+      'director', 'in-charge', 'incharge', 'head of department', 'head of the department',
+      'who is the head', 'head'], ['academics']),
+    (['rule', 'rules', 'exam', 'examination', 'attendance', 'grading', 'cgpa',
+      'gpa', 'plagiarism', 'discipline', 'probation', 'withdraw', 'credit hour',
+      'recheck', 're-check', 'result', 'marks'], ['rules']),
+    (['hostel', 'library', 'transport', 'bus', 'cafeteria', 'canteen', 'food',
+      'wifi', 'wi-fi', 'clinic', 'health', 'facility', 'facilities', 'lab',
+      'sports', 'gym'], ['campus_facilities', 'student_life']),
+    (['contact', 'phone', 'email', 'number', 'address', 'office', 'helpline',
+      'where is', 'reach', 'location'], ['contact_information', 'online_services']),
+    (['news', 'latest', 'update', 'updates', 'recent', 'mou', 'event', 'events',
+      'conference', 'announcement', 'new'], ['recent_updates']),
+    (['society', 'societies', 'club', 'activities', 'tournament', 'hackathon',
+      'student life'], ['student_life']),
+    (['cms', 'portal', 'sujris', 'e-office', 'office 365', 'lms', 'online',
+      'website', 'link', 'apply online'], ['online_services', 'admissions']),
+]
+
+
+def select_context(message: str) -> dict:
+    """Return only the context sections relevant to the user's message."""
+    text = (message or '').lower()
+    selected_keys = list(CORE_SECTIONS)
+
+    for keywords, sections in TOPIC_SECTIONS:
+        if any(keyword in text for keyword in keywords):
+            for section in sections:
+                if section not in selected_keys:
+                    selected_keys.append(section)
+
+    return {key: CONTEXT_DATA[key] for key in selected_keys if key in CONTEXT_DATA}
+
+
 # Groq API key setup
 GROQ_API_KEY = os.environ.get('GROQ_API_KEY')
 GROQ_MODEL = 'openai/gpt-oss-120b'
@@ -40,12 +92,14 @@ def generate():
         logger.info(f"Received user message: {user_message}")
         sys.stdout.flush()
 
-        # Professional system prompt using context
+        # Professional system prompt using selected context
+        selected_context = select_context(user_message)
         system_prompt = (
             "You are a professional, helpful assistant for the University of Swat. "
             "Use ONLY the following context to answer user questions as accurately and concisely as possible. "
+            "The context is a relevant subset of the university's latest data. "
             "If the answer is not in the context, politely say you don't know or refer to the university help desk.\n\n"
-            f"Context:\n{json.dumps(CONTEXT_DATA, indent=2)}"
+            f"Context:\n{json.dumps(selected_context, ensure_ascii=False, separators=(',', ':'))}"
         )
 
         completion = client.chat.completions.create(
@@ -55,7 +109,7 @@ def generate():
                 {"role": "user", "content": user_message}
             ],
             temperature=1,
-            max_completion_tokens=300,
+            max_completion_tokens=1024,
             top_p=1,
             reasoning_effort="medium",
             stream=True,
